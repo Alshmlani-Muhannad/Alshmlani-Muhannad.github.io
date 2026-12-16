@@ -16,7 +16,6 @@
             --bg-light: #ffffff;
             --bg-charcoal: #3a3a3a;
             --bg-charcoal-card: #484848;
-            --bg-charcoal-deep: #2e2e2e;
             --ink-charcoal: #3a3a3a;
             --ink-muted: #686870;
             --ink-light: #f4f3f8;
@@ -41,7 +40,6 @@
         }
 
         html {
-            scroll-behavior: smooth;
             overflow-x: hidden;
             overflow-x: clip;
         }
@@ -72,7 +70,7 @@
             top: 20px;
             left: 20px;
             right: 20px;
-            z-index: 200;
+            z-index: 300;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -82,7 +80,7 @@
         .progress-pill {
             pointer-events: auto;
             position: relative;
-            width: 108px;
+            width: 112px;
             height: 30px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.94);
@@ -103,7 +101,6 @@
             width: 0%;
             border-radius: 999px;
             background: var(--lavender);
-            transition: width 0.12s linear;
         }
 
         .progress-label {
@@ -189,30 +186,10 @@
             transition: background 0.2s ease, color 0.2s ease;
         }
 
-        .nav-drawer a:hover,
-        .nav-drawer a.active {
+        .nav-drawer a:hover {
             background: var(--lavender-soft);
             color: var(--lavender-deep);
         }
-
-        /* ---- Sparkle SVG Helper ---- */
-        .sparkle {
-            position: absolute;
-            pointer-events: none;
-            will-change: transform;
-        }
-
-        .sparkle-charcoal { color: var(--ink-charcoal); }
-        .sparkle-lavender { color: var(--lavender); }
-        .sparkle-white { color: #ffffff; }
-
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-9px) rotate(10deg); }
-        }
-
-        .float-a { animation: floatSlow 6s ease-in-out infinite; }
-        .float-b { animation: floatSlow 7.5s ease-in-out 1.2s infinite; }
 
         /* ---- Container ---- */
         .wrap {
@@ -222,33 +199,48 @@
             padding: 0 28px;
         }
 
-        /* ---- Reveal Animations ---- */
-        .reveal {
-            opacity: 0;
-            transform: translateY(28px);
-            transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+        /* ---- Sparkles ---- */
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            will-change: transform;
         }
+        .sparkle-charcoal { color: var(--ink-charcoal); }
+        .sparkle-lavender { color: var(--lavender); }
 
-        .reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* ---- 1. HERO SECTION (WHITE) ---- */
-        .hero-section {
+        /* =========================================================
+           SCENE 1: PINNED INTRO STAGE (HERO -> STATEMENT MORPH)
+           ========================================================= */
+        .intro-stage {
             position: relative;
+            width: 100%;
             min-height: 100svh;
-            background: var(--bg-light);
+            background: transparent;
+            overflow: hidden;
+        }
+
+        .intro-viewport {
+            position: relative;
+            width: 100%;
+            min-height: 100svh;
             display: flex;
             align-items: center;
-            padding: 100px 0 80px;
         }
 
-        .hero-grid {
+        .intro-layers {
+            position: relative;
+            width: 100%;
+            min-height: 540px;
             display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
+            grid-template-columns: 1.05fr 0.95fr;
             align-items: center;
-            gap: 48px;
+            gap: 40px;
+        }
+
+        .hero-copy-layer {
+            position: relative;
+            z-index: 4;
+            will-change: transform, opacity;
         }
 
         .hero-kicker {
@@ -269,7 +261,7 @@
 
         .hero-first {
             font-family: var(--font-display);
-            font-size: clamp(2.65rem, 7.6vw, 6.9rem);
+            font-size: clamp(2.65rem, 7.2vw, 6.6rem);
             font-weight: 400;
             line-height: 0.92;
             color: var(--lavender);
@@ -281,7 +273,7 @@
 
         .hero-last {
             font-family: var(--font-display);
-            font-size: clamp(2.4rem, 6.1vw, 5.3rem);
+            font-size: clamp(2.35rem, 5.8vw, 5.1rem);
             font-weight: 400;
             line-height: 0.98;
             color: var(--ink-charcoal);
@@ -289,24 +281,17 @@
             letter-spacing: -0.015em;
         }
 
-        /* Scalloped coral sticker badge */
         .sticker-badge {
             position: absolute;
             top: 4px;
             left: calc(100% + 10px);
-            width: clamp(60px, 6.5vw, 84px);
-            height: clamp(60px, 6.5vw, 84px);
+            width: clamp(60px, 6.4vw, 84px);
+            height: clamp(60px, 6.4vw, 84px);
             display: flex;
             align-items: center;
             justify-content: center;
             transform: rotate(10deg);
             z-index: 3;
-            animation: stickerPop 0.9s var(--ease-out-expo) 0.25s both;
-        }
-
-        @keyframes stickerPop {
-            from { opacity: 0; transform: rotate(-12deg) scale(0.6); }
-            to { opacity: 1; transform: rotate(10deg) scale(1); }
         }
 
         .sticker-badge svg {
@@ -325,7 +310,7 @@
             font-family: var(--font-serif);
             font-style: italic;
             line-height: 1.05;
-            font-size: clamp(0.76rem, 1.05vw, 0.98rem);
+            font-size: clamp(0.72rem, 1vw, 0.95rem);
         }
 
         .sticker-badge strong {
@@ -376,17 +361,19 @@
             color: #ffffff;
         }
 
-        /* Stadium / Pill Portrait Frame */
+        /* Shared Portrait Capsule (glides right -> left on desktop scroll) */
         .portrait-stage {
             position: relative;
             display: flex;
             justify-content: center;
             align-items: center;
+            z-index: 5;
+            will-change: transform;
         }
 
         .portrait-capsule {
             position: relative;
-            width: min(360px, 78vw);
+            width: min(355px, 76vw);
             aspect-ratio: 3 / 4.45;
             border-radius: 999px;
             overflow: hidden;
@@ -401,69 +388,24 @@
             object-position: center 20%;
         }
 
-        /* ---- 2. STATEMENT & ABOUT SECTION (WHITE) ---- */
-        .statement-section {
-            position: relative;
-            background: var(--bg-light);
-            padding: 90px 0 130px;
-        }
-
-        .statement-grid {
-            display: grid;
-            grid-template-columns: 0.85fr 1.15fr;
-            gap: 56px;
-            align-items: center;
-        }
-
-        .statement-aside {
-            display: flex;
-            flex-direction: column;
-            gap: 1.4rem;
-        }
-
-        .editorial-card-light {
-            background: #faf9ff;
-            border: 1px solid rgba(165, 153, 255, 0.35);
-            border-radius: 36px;
-            padding: 2rem;
-            position: relative;
-        }
-
-        .editorial-stat-row {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-            margin-top: 1.25rem;
-        }
-
-        .stat-pill {
-            background: #ffffff;
-            border: 1px solid rgba(58, 58, 58, 0.1);
-            border-radius: 20px;
-            padding: 0.9rem 1rem;
-        }
-
-        .stat-pill .num {
-            font-family: var(--font-display);
-            font-size: 1.9rem;
-            line-height: 1;
-            color: var(--lavender-deep);
-        }
-
-        .stat-pill .lbl {
-            font-family: var(--font-ui);
-            font-size: 0.78rem;
-            color: var(--ink-muted);
-            margin-top: 0.3rem;
+        /* Statement Copy Layer (enters on RIGHT column on desktop while portrait moves LEFT) */
+        .statement-copy-layer {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            width: 53%;
+            transform: translateY(-50%);
+            z-index: 4;
+            will-change: transform, opacity;
         }
 
         .statement-headline {
             font-family: var(--font-display);
-            font-size: clamp(2.35rem, 5.4vw, 4.9rem);
+            font-size: clamp(2.1rem, 4.3vw, 3.9rem);
             font-weight: 400;
-            line-height: 1.06;
+            line-height: 1.07;
             color: var(--ink-charcoal);
-            margin: 0 0 1.75rem;
+            margin: 0 0 1.25rem;
             letter-spacing: -0.015em;
         }
 
@@ -487,6 +429,11 @@
             pointer-events: none;
         }
 
+        .wavy-path {
+            stroke-dasharray: 280;
+            stroke-dashoffset: 280;
+        }
+
         .coral-tag-pill {
             display: inline-block;
             vertical-align: middle;
@@ -494,8 +441,8 @@
             color: #ffffff;
             font-family: var(--font-serif);
             font-style: italic;
-            font-size: clamp(1rem, 1.8vw, 1.45rem);
-            padding: 0.2rem 0.95rem 0.28rem;
+            font-size: clamp(0.95rem, 1.5vw, 1.3rem);
+            padding: 0.18rem 0.9rem 0.25rem;
             border-radius: 999px;
             transform: rotate(7deg);
             margin-left: 0.25rem;
@@ -503,74 +450,84 @@
         }
 
         .about-bio {
-            font-size: 1.1rem;
+            font-size: 1.02rem;
             color: #4d4d54;
-            max-width: 60ch;
-            margin: 0 0 1rem;
+            margin: 0 0 0.9rem;
+            max-width: 56ch;
         }
 
-        /* ---- 3. CHARCOAL DARK EDITORIAL BAND ---- */
-        .charcoal-band {
-            background: var(--bg-charcoal);
+        .statement-mini-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-top: 1rem;
+        }
+
+        .mini-stat-chip {
+            background: var(--lavender-soft);
+            color: #362e78;
+            font-family: var(--font-ui);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.42rem 0.9rem;
+            border-radius: 999px;
+        }
+
+        /* =========================================================
+           SCENE 2: CHARCOAL BAND (SKILLS PINNED + EXP + PROJECTS)
+           ========================================================= */
+        .dark-scenes {
             color: var(--ink-light);
             position: relative;
-            padding: 110px 0 120px;
         }
 
-        /* ---- 3A. TECHNOLOGIES & SKILLS RADIAL WALL ---- */
-        .tech-showcase {
+        /* 2A. Pinned Technologies & Skills Stage */
+        .skills-stage {
             position: relative;
-            padding: 20px 0 90px;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 0 70px;
+            overflow: hidden;
         }
 
         .tech-radial-stage {
             position: relative;
             max-width: 1120px;
+            width: 100%;
             margin: 0 auto;
-            height: 470px;
+            height: 440px;
             border-radius: 999px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 20px;
+            gap: 18px;
             -webkit-mask-image: radial-gradient(ellipse 68% 64% at 50% 50%, #000 54%, rgba(0,0,0,0.45) 78%, transparent 100%);
             mask-image: radial-gradient(ellipse 68% 64% at 50% 50%, #000 54%, rgba(0,0,0,0.45) 78%, transparent 100%);
+            will-change: transform, opacity;
         }
 
         .marquee-track {
             display: flex;
             gap: 18px;
             width: max-content;
-            animation: marqueeLeft 34s linear infinite;
-        }
-
-        .marquee-track.reverse {
-            animation: marqueeRight 38s linear infinite;
-        }
-
-        @keyframes marqueeLeft {
-            from { transform: translateX(0); }
-            to { transform: translateX(-50%); }
-        }
-
-        @keyframes marqueeRight {
-            from { transform: translateX(-50%); }
-            to { transform: translateX(0); }
+            will-change: transform;
         }
 
         .tech-tile {
             display: inline-flex;
             align-items: center;
             gap: 0.6rem;
-            padding: 0.72rem 1.25rem;
+            padding: 0.7rem 1.25rem;
             border-radius: 16px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            color: rgba(255, 255, 255, 0.78);
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            color: rgba(255, 255, 255, 0.82);
             font-family: var(--font-ui);
             font-weight: 600;
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             white-space: nowrap;
         }
 
@@ -584,13 +541,14 @@
             left: 50%;
             top: 50%;
             transform: translate(-50%, -50%);
-            width: clamp(230px, 32vw, 320px);
-            height: clamp(230px, 32vw, 320px);
+            width: clamp(220px, 30vw, 310px);
+            height: clamp(220px, 30vw, 310px);
             display: flex;
             align-items: center;
             justify-content: center;
             z-index: 4;
             pointer-events: none;
+            will-change: transform;
         }
 
         .tech-burst-svg {
@@ -599,20 +557,15 @@
             width: 100%;
             height: 100%;
             color: var(--lavender);
-            animation: gentleSpin 36s linear infinite;
             filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.35));
-        }
-
-        @keyframes gentleSpin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
+            will-change: transform;
         }
 
         .tech-burst-label {
             position: relative;
             z-index: 2;
             font-family: var(--font-display);
-            font-size: clamp(1.65rem, 3vw, 2.45rem);
+            font-size: clamp(1.6rem, 2.9vw, 2.4rem);
             line-height: 1.05;
             color: #ffffff;
             text-align: center;
@@ -626,14 +579,14 @@
             justify-content: center;
             gap: 0.65rem;
             max-width: 900px;
-            margin: 2.25rem auto 0;
+            margin: 2rem auto 0;
         }
 
         .skill-chip {
-            padding: 0.5rem 1.05rem;
+            padding: 0.48rem 1.02rem;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(165, 153, 255, 0.28);
+            border: 1px solid rgba(165, 153, 255, 0.3);
             color: var(--ink-light);
             font-family: var(--font-ui);
             font-size: 0.88rem;
@@ -648,16 +601,20 @@
             transform: translateY(-2px);
         }
 
-        /* ---- 3B. EXPERIENCE EDITORIAL LIST ---- */
+        /* 2B. Experience Editorial Section */
+        .experience-section {
+            padding: 80px 0 90px;
+        }
+
         .section-heading-row {
             text-align: center;
-            margin-bottom: 3.5rem;
+            margin-bottom: 3rem;
         }
 
         .section-italic-label {
             font-family: var(--font-serif);
             font-style: italic;
-            font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+            font-size: clamp(2.1rem, 4.5vw, 3.5rem);
             color: var(--lavender);
             margin: 0;
             line-height: 1.1;
@@ -675,7 +632,6 @@
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 24px;
-            margin-bottom: 100px;
         }
 
         .exp-card {
@@ -686,11 +642,11 @@
             display: flex;
             flex-direction: column;
             gap: 0.85rem;
-            transition: transform 0.35s var(--ease-out-expo), border-color 0.3s ease;
+            will-change: transform, opacity;
+            transition: border-color 0.3s ease;
         }
 
         .exp-card:hover {
-            transform: translateY(-4px);
             border-color: rgba(165, 153, 255, 0.55);
         }
 
@@ -738,48 +694,70 @@
             margin-top: 0.45rem;
         }
 
-        /* ---- 3C. PROJECTS CAPSULE SHOWCASE ---- */
-        .projects-showcase {
+        /* =========================================================
+           SCENE 3: PINNED HORIZONTAL PROJECTS SHOWCASE
+           ========================================================= */
+        .projects-stage {
             position: relative;
-            padding: 40px 0 90px;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            padding: 60px 0;
+        }
+
+        .projects-watermark-wrap {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 4%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
         }
 
         .projects-watermark {
             font-family: var(--font-display);
-            font-size: clamp(4.8rem, 19vw, 17rem);
+            font-size: clamp(6rem, 22vw, 20rem);
             line-height: 0.85;
             color: var(--lavender);
-            text-align: center;
             margin: 0;
-            user-select: none;
-            opacity: 0.92;
+            white-space: nowrap;
+            display: inline-block;
+            will-change: transform;
             letter-spacing: -0.03em;
         }
 
-        .projects-grid {
+        .projects-track-viewport {
             position: relative;
             z-index: 2;
-            margin-top: clamp(-30px, -4vw, -70px);
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 28px;
-            align-items: stretch;
+            width: 100%;
+        }
+
+        .projects-track {
+            display: flex;
+            flex-direction: row;
+            gap: 32px;
+            padding: 20px 6vw;
+            width: max-content;
+            will-change: transform;
         }
 
         .project-capsule {
+            flex: 0 0 360px;
             background: var(--bg-charcoal-card);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 155px;
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 170px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            min-height: 515px;
-            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25);
-            transition: transform 0.35s var(--ease-out-expo), border-color 0.3s ease;
+            min-height: 525px;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.28);
+            transition: border-color 0.3s ease;
         }
 
         .project-capsule:hover {
-            transform: translateY(-6px);
             border-color: var(--lavender);
         }
 
@@ -894,10 +872,11 @@
         }
 
         .more-capsule {
+            flex: 0 0 320px;
             background: var(--lavender);
             color: var(--ink-charcoal);
-            border-radius: 155px;
-            min-height: 515px;
+            border-radius: 170px;
+            min-height: 525px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -905,12 +884,11 @@
             text-decoration: none;
             padding: 2rem;
             text-align: center;
-            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.22);
-            transition: transform 0.35s var(--ease-out-expo), background 0.25s ease;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.25);
+            transition: background 0.25s ease;
         }
 
         .more-capsule:hover {
-            transform: translateY(-6px);
             background: #b5abff;
         }
 
@@ -928,9 +906,12 @@
             color: #2b2938;
         }
 
-        /* ---- 3D. GITHUB HEATMAP (DARK CHARCOAL CARD) ---- */
+        /* ---- GITHUB HEATMAP ---- */
+        .github-section {
+            padding: 40px 0 60px;
+        }
+
         .heatmap-card {
-            margin: 3.5rem auto 0;
             background: var(--bg-charcoal-card);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 36px;
@@ -1034,10 +1015,10 @@
             50% { opacity: 1; }
         }
 
-        /* ---- 3E. EDUCATION & CERTIFICATES ---- */
+        /* ---- EDUCATION & CREDENTIALS ---- */
         .edu-block {
             text-align: center;
-            padding: 70px 0 65px;
+            padding: 70px 0 110px;
         }
 
         .edu-grid {
@@ -1086,11 +1067,10 @@
             display: flex;
             flex-direction: column;
             gap: 0.55rem;
-            transition: transform 0.3s var(--ease-out-expo), border-color 0.25s ease;
+            transition: border-color 0.25s ease;
         }
 
         .cert-card:hover {
-            transform: translateY(-4px);
             border-color: var(--lavender);
         }
 
@@ -1145,13 +1125,18 @@
             transform: translateY(-1px);
         }
 
-        /* ---- 4. FULL-BLEED LAVENDER CTA TRANSITION ---- */
+        /* =========================================================
+           SCENE 4: FULL-BLEED LAVENDER CTA (PINNED REVEAL)
+           ========================================================= */
         .lavender-cta {
-            background: var(--lavender);
             color: var(--ink-charcoal);
-            padding: 130px 0;
+            min-height: 92svh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             text-align: center;
             position: relative;
+            padding: 100px 0;
         }
 
         .cta-line-1 {
@@ -1165,7 +1150,7 @@
 
         .cta-line-2 {
             font-family: var(--font-display);
-            font-size: clamp(2.5rem, 7vw, 6.2rem);
+            font-size: clamp(2.5rem, 7.2vw, 6.4rem);
             line-height: 1.02;
             color: #ffffff;
             margin: 0.2rem 0 1.4rem;
@@ -1226,12 +1211,18 @@
             border-color: #ffffff;
         }
 
-        /* ---- 5. SIGNATURE EDITORIAL FOOTER (WHITE) ---- */
+        /* =========================================================
+           SCENE 5: SIGNATURE FOOTER (SLIDES UP TO WHITE)
+           ========================================================= */
         .site-footer {
             background: var(--bg-light);
             color: var(--ink-charcoal);
             padding: 110px 0 42px;
             position: relative;
+            z-index: 10;
+            border-top-left-radius: 48px;
+            border-top-right-radius: 48px;
+            box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.12);
         }
 
         .footer-signature {
@@ -1258,6 +1249,7 @@
             line-height: 0.95;
             color: var(--ink-charcoal);
             letter-spacing: -0.02em;
+            will-change: transform;
         }
 
         .footer-word.lav {
@@ -1271,6 +1263,7 @@
             overflow: hidden;
             box-shadow: 0 20px 44px rgba(34, 30, 62, 0.16);
             flex-shrink: 0;
+            will-change: transform;
         }
 
         .footer-portrait-pill img {
@@ -1363,29 +1356,25 @@
             color: var(--ink-muted);
         }
 
-        /* ---- RESPONSIVE BREAKPOINTS ---- */
-        @media (max-width: 1024px) {
-            .projects-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-            .certs-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
+        /* ---- MOBILE / STACKED LAYOUTS (<= 860px) ---- */
         @media (max-width: 860px) {
-            .hero-grid,
-            .statement-grid,
-            .exp-list,
-            .edu-grid {
-                grid-template-columns: 1fr;
-            }
-            .hero-section {
-                padding: 96px 0 64px;
+            .intro-stage {
                 min-height: auto;
+                padding: 96px 0 70px;
             }
-            .hero-grid {
-                gap: 40px;
+            .intro-viewport {
+                min-height: auto;
+                display: block;
+            }
+            .intro-layers {
+                grid-template-columns: 1fr;
+                min-height: auto;
+                gap: 44px;
+            }
+            .statement-copy-layer {
+                position: static;
+                width: 100%;
+                transform: none;
             }
             .portrait-capsule {
                 width: min(290px, 74vw);
@@ -1396,21 +1385,46 @@
                 width: 58px;
                 height: 58px;
             }
-            .footer-lockup {
-                flex-wrap: wrap;
-            }
-            .statement-section {
-                padding: 56px 0 88px;
-            }
-            .statement-grid {
-                gap: 32px;
-            }
-            .statement-aside {
-                order: 2;
+            .skills-stage {
+                min-height: auto;
+                padding: 72px 0;
             }
             .tech-radial-stage {
-                height: 360px;
+                height: 340px;
                 border-radius: 60px;
+            }
+            .exp-list,
+            .edu-grid,
+            .certs-grid {
+                grid-template-columns: 1fr;
+            }
+            .projects-stage {
+                min-height: auto;
+                padding: 72px 0 40px;
+            }
+            .projects-watermark-wrap {
+                position: static;
+                margin-bottom: -24px;
+                text-align: center;
+            }
+            .projects-watermark {
+                font-size: clamp(3.6rem, 20vw, 6rem);
+            }
+            .projects-track {
+                flex-direction: column;
+                width: 100%;
+                padding: 0 18px;
+                gap: 24px;
+            }
+            .project-capsule,
+            .more-capsule {
+                flex: none;
+                width: 100%;
+                min-height: 430px;
+                border-radius: 120px;
+            }
+            .footer-lockup {
+                flex-wrap: wrap;
             }
         }
 
@@ -1427,21 +1441,6 @@
                 width: 92px;
                 height: 28px;
             }
-            .projects-grid,
-            .certs-grid {
-                grid-template-columns: 1fr;
-            }
-            .project-capsule,
-            .more-capsule {
-                border-radius: 120px;
-                min-height: 430px;
-            }
-            .projects-watermark {
-                font-size: clamp(3.6rem, 20vw, 5.5rem);
-            }
-            .projects-grid {
-                margin-top: -18px;
-            }
             .footer-bottom {
                 flex-direction: column;
                 align-items: flex-start;
@@ -1450,23 +1449,16 @@
                 padding: 1.5rem 1.1rem;
                 border-radius: 26px;
             }
+            .site-footer {
+                border-top-left-radius: 30px;
+                border-top-right-radius: 30px;
+            }
         }
 
         /* ---- REDUCED MOTION ---- */
         @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .marquee-track,
-            .marquee-track.reverse,
-            .tech-burst-svg,
-            .float-a,
-            .float-b,
-            .sticker-badge {
-                animation: none !important;
-            }
-            .reveal {
-                opacity: 1 !important;
-                transform: none !important;
-                transition: none !important;
+            .wavy-path {
+                stroke-dashoffset: 0 !important;
             }
         }
     </style>
@@ -1486,8 +1478,8 @@
                 <span>Menu</span>
             </button>
             <div class="nav-drawer" id="navDrawer">
-                <a href="#hero">Top <span aria-hidden="true">&#8593;</span></a>
-                <a href="#about">About <span aria-hidden="true">&#10022;</span></a>
+                <a href="#intro-stage" data-jump="hero">Top <span aria-hidden="true">&#8593;</span></a>
+                <a href="#about" data-jump="about">About <span aria-hidden="true">&#10022;</span></a>
                 <a href="#skills">Skills <span aria-hidden="true">&#10022;</span></a>
                 <a href="#experience">Experience <span aria-hidden="true">&#10022;</span></a>
                 <a href="#projects">Projects <span aria-hidden="true">&#10022;</span></a>
@@ -1498,105 +1490,88 @@
     </header>
 
     <main>
-        <!-- 1. HERO (WHITE) -->
-        <section id="hero" class="hero-section">
-            <div class="wrap">
-                <div class="hero-grid">
-                    <div>
-                        <p class="hero-kicker reveal is-visible">Cloud Engineer &middot; Automation &amp; AI</p>
-                        <div class="hero-name-wrap reveal is-visible">
-                            <h1 class="hero-first">
-                                muhannad
-                                <span class="sticker-badge" aria-label="5 plus projects">
-                                    <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 2L59 12L72 6L76 19L90 19L88 33L99 41L91 53L98 66L86 73L86 87L73 88L67 99L54 93L43 99L35 88L21 90L19 77L6 74L11 61L2 51L11 40L6 27L19 23L22 9L36 12L44 2Z"/></svg>
-                                    <span><strong>+5</strong>projects</span>
+        <!-- SCENE 1: PINNED INTRO STAGE (HERO -> STATEMENT MORPH) -->
+        <section id="intro-stage" class="intro-stage">
+            <div class="intro-viewport">
+                <div class="wrap">
+                    <div class="intro-layers" id="introLayers">
+                        <!-- Hero Copy (exits left on scroll) -->
+                        <div class="hero-copy-layer" id="heroCopy">
+                            <p class="hero-kicker">Cloud Engineer &middot; Automation &amp; AI</p>
+                            <div class="hero-name-wrap">
+                                <h1 class="hero-first">
+                                    muhannad
+                                    <span class="sticker-badge" aria-label="5 plus projects">
+                                        <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 2L59 12L72 6L76 19L90 19L88 33L99 41L91 53L98 66L86 73L86 87L73 88L67 99L54 93L43 99L35 88L21 90L19 77L6 74L11 61L2 51L11 40L6 27L19 23L22 9L36 12L44 2Z"/></svg>
+                                        <span><strong>+5</strong>projects</span>
+                                    </span>
+                                </h1>
+                                <p class="hero-last">Alshmlani</p>
+                            </div>
+
+                            <div class="hero-actions">
+                                <a href="#about" data-jump="about" class="pill-btn">
+                                    Scroll Down <span aria-hidden="true">&#10022;</span>
+                                </a>
+                                <a href="Muhannad_Alshmlani_CV.pdf" download class="pill-btn pill-btn-lavender">
+                                    Download CV <i class="fas fa-arrow-down" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Shared Portrait Capsule (glides right -> left on desktop) -->
+                        <div class="portrait-stage" id="portraitStage">
+                            <div class="portrait-capsule">
+                                <img src="Portfolio.jpg" alt="Portrait of Muhannad Alshmlani">
+                            </div>
+                            <svg class="sparkle sparkle-charcoal" id="sparkleA" style="width:28px;height:28px;top:10%;right:4%;" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="currentColor" d="M12 0L14.9 9.1L24 12L14.9 14.9L12 24L9.1 14.9L0 12L9.1 9.1Z"/>
+                            </svg>
+                            <svg class="sparkle sparkle-lavender" id="sparkleB" style="width:40px;height:40px;bottom:10%;left:2%;" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="currentColor" d="M12 0L14.9 9.1L24 12L14.9 14.9L12 24L9.1 14.9L0 12L9.1 9.1Z"/>
+                            </svg>
+                        </div>
+
+                        <!-- Statement Copy (glides in from right as portrait settles left) -->
+                        <div class="statement-copy-layer" id="about">
+                            <h2 class="statement-headline">
+                                Someone who
+                                <span class="wavy-word">
+                                    engineers
+                                    <svg class="wavy-svg" viewBox="0 0 220 18" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                                        <path class="wavy-path" id="wavyPath" d="M2 9C16 2 28 16 42 9C56 2 68 16 82 9C96 2 108 16 122 9C136 2 148 16 162 9C176 2 188 16 202 9C209 5 215 8 218 10" stroke="#f25c3b" stroke-width="4" stroke-linecap="round"/>
+                                    </svg>
                                 </span>
-                            </h1>
-                            <p class="hero-last">Alshmlani</p>
-                        </div>
+                                <span class="coral-tag-pill" id="coralPill">scalable</span>
+                                cloud <span class="lav">solutions.</span>
+                            </h2>
 
-                        <div class="hero-actions reveal is-visible">
-                            <a href="#about" class="pill-btn">
-                                Scroll Down <span aria-hidden="true">&#10022;</span>
-                            </a>
-                            <a href="Muhannad_Alshmlani_CV.pdf" download class="pill-btn pill-btn-lavender">
-                                Download CV <i class="fas fa-arrow-down" aria-hidden="true"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="portrait-stage">
-                        <div class="portrait-capsule reveal is-visible">
-                            <img src="Portfolio.jpg" alt="Portrait of Muhannad Alshmlani">
-                        </div>
-                        <svg class="sparkle sparkle-charcoal float-a" style="width:28px;height:28px;top:10%;right:4%;" viewBox="0 0 24 24" aria-hidden="true">
-                            <path fill="currentColor" d="M12 0L14.9 9.1L24 12L14.9 14.9L12 24L9.1 14.9L0 12L9.1 9.1Z"/>
-                        </svg>
-                        <svg class="sparkle sparkle-lavender float-b" style="width:40px;height:40px;bottom:10%;left:2%;" viewBox="0 0 24 24" aria-hidden="true">
-                            <path fill="currentColor" d="M12 0L14.9 9.1L24 12L14.9 14.9L12 24L9.1 14.9L0 12L9.1 9.1Z"/>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. STATEMENT & ABOUT (WHITE) -->
-        <section id="about" class="statement-section">
-            <div class="wrap">
-                <div class="statement-grid">
-                    <div class="statement-aside reveal">
-                        <div class="editorial-card-light">
-                            <p style="font-family:var(--font-serif);font-style:italic;color:var(--lavender-deep);margin:0 0 0.5rem;font-size:1.1rem;">
-                                Multi-Cloud Architecture &amp; Security
+                            <p class="about-bio">
+                                Welcome to my personal space on the web! I am a passionate and results-driven Cloud Engineer specializing in Automation &amp; AI Solutions with a strong foundation in multi-cloud architecture. I thrive on solving complex problems and continuously learning new technologies.
                             </p>
-                            <p style="margin:0;color:#4f4f58;font-size:0.98rem;">
-                                Based in Riyadh, Saudi Arabia &mdash; building resilient infrastructure, automated workflows, and AI-powered systems across AWS, Google Cloud, Alibaba Cloud, and on-prem enterprise firewalls.
+                            <p class="about-bio">
+                                Outside of my professional life, I enjoy spending time with friends, fitness, and exploring new technologies. Always open to new challenges and opportunities.
                             </p>
-                            <div class="editorial-stat-row">
-                                <div class="stat-pill">
-                                    <div class="num">6+</div>
-                                    <div class="lbl">Verified Cloud &amp; Network Certs</div>
-                                </div>
-                                <div class="stat-pill">
-                                    <div class="num">4</div>
-                                    <div class="lbl">Cloud Platforms &amp; Firewalls</div>
-                                </div>
+
+                            <div class="statement-mini-stats">
+                                <span class="mini-stat-chip">Riyadh, Saudi Arabia</span>
+                                <span class="mini-stat-chip">6+ Cloud &amp; Network Certs</span>
+                                <span class="mini-stat-chip">AWS &middot; GCP &middot; Alibaba &middot; Fortinet</span>
                             </div>
                         </div>
                     </div>
-
-                    <div class="reveal">
-                        <h2 class="statement-headline">
-                            Someone who
-                            <span class="wavy-word">
-                                engineers
-                                <svg class="wavy-svg" viewBox="0 0 220 18" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                                    <path d="M2 9C16 2 28 16 42 9C56 2 68 16 82 9C96 2 108 16 122 9C136 2 148 16 162 9C176 2 188 16 202 9C209 5 215 8 218 10" stroke="#f25c3b" stroke-width="4" stroke-linecap="round"/>
-                                </svg>
-                            </span>
-                            <span class="coral-tag-pill">scalable</span>
-                            cloud <span class="lav">solutions.</span>
-                        </h2>
-
-                        <p class="about-bio">
-                            Welcome to my personal space on the web! I am a passionate and results-driven Cloud Engineer specializing in Automation &amp; AI Solutions with a strong foundation in multi-cloud architecture. I thrive on solving complex problems and continuously learning new technologies. My journey in Cloud Computing has been driven by a curiosity to innovate and deliver scalable solutions.
-                        </p>
-                        <p class="about-bio">
-                            Outside of my professional life, I enjoy spending time with friends, fitness, and exploring new technologies. I believe in the power of collaboration and am always open to new challenges and opportunities.
-                        </p>
-                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 3. DARK CHARCOAL EDITORIAL BAND -->
-        <div class="charcoal-band">
+        <!-- DARK CHARCOAL SCENES -->
+        <div class="dark-scenes" id="darkScenes">
 
-            <!-- 3A. TECHNOLOGIES & SKILLS -->
-            <section id="skills" class="tech-showcase">
+            <!-- SCENE 2: PINNED TECHNOLOGIES & SKILLS -->
+            <section id="skills" class="skills-stage">
                 <div class="wrap">
-                    <div class="tech-radial-stage reveal" aria-label="Technologies marquee">
-                        <div class="marquee-track">
+                    <div class="tech-radial-stage" id="techRadialStage" aria-label="Technologies marquee">
+                        <div class="marquee-track" id="marqueeA">
                             <span class="tech-tile"><i class="fab fa-aws"></i> AWS</span>
                             <span class="tech-tile"><i class="fab fa-google"></i> Google Cloud</span>
                             <span class="tech-tile"><i class="fas fa-cloud"></i> Alibaba Cloud</span>
@@ -1609,22 +1584,13 @@
                             <span class="tech-tile"><i class="fab fa-linux"></i> Linux &amp; Bash</span>
                             <span class="tech-tile"><i class="fas fa-server"></i> NGINX</span>
                             <span class="tech-tile"><i class="fab fa-git-alt"></i> Git &amp; GitHub</span>
-                            <!-- duplicate for seamless loop -->
                             <span class="tech-tile"><i class="fab fa-aws"></i> AWS</span>
                             <span class="tech-tile"><i class="fab fa-google"></i> Google Cloud</span>
                             <span class="tech-tile"><i class="fas fa-cloud"></i> Alibaba Cloud</span>
                             <span class="tech-tile"><i class="fab fa-microsoft"></i> Azure</span>
-                            <span class="tech-tile"><i class="fab fa-docker"></i> Docker &amp; YAML</span>
-                            <span class="tech-tile"><i class="fas fa-gears"></i> Ansible</span>
-                            <span class="tech-tile"><i class="fas fa-shield-halved"></i> Fortinet</span>
-                            <span class="tech-tile"><i class="fas fa-fire"></i> Palo Alto</span>
-                            <span class="tech-tile"><i class="fab fa-python"></i> Python</span>
-                            <span class="tech-tile"><i class="fab fa-linux"></i> Linux &amp; Bash</span>
-                            <span class="tech-tile"><i class="fas fa-server"></i> NGINX</span>
-                            <span class="tech-tile"><i class="fab fa-git-alt"></i> Git &amp; GitHub</span>
                         </div>
 
-                        <div class="marquee-track reverse">
+                        <div class="marquee-track" id="marqueeB">
                             <span class="tech-tile"><i class="fas fa-network-wired"></i> Networking</span>
                             <span class="tech-tile"><i class="fas fa-robot"></i> AI Agents</span>
                             <span class="tech-tile"><i class="fas fa-cubes"></i> CloudFormation</span>
@@ -1635,20 +1601,13 @@
                             <span class="tech-tile"><i class="fas fa-diagram-project"></i> Microservices</span>
                             <span class="tech-tile"><i class="fas fa-terminal"></i> CI / CD</span>
                             <span class="tech-tile"><i class="fas fa-hard-drive"></i> Backup Systems</span>
-                            <!-- duplicate -->
                             <span class="tech-tile"><i class="fas fa-network-wired"></i> Networking</span>
                             <span class="tech-tile"><i class="fas fa-robot"></i> AI Agents</span>
                             <span class="tech-tile"><i class="fas fa-cubes"></i> CloudFormation</span>
                             <span class="tech-tile"><i class="fas fa-lock"></i> EDR / XDR</span>
-                            <span class="tech-tile"><i class="fas fa-database"></i> SQL</span>
-                            <span class="tech-tile"><i class="fas fa-brain"></i> Amazon Bedrock</span>
-                            <span class="tech-tile"><i class="fas fa-microchip"></i> SageMaker</span>
-                            <span class="tech-tile"><i class="fas fa-diagram-project"></i> Microservices</span>
-                            <span class="tech-tile"><i class="fas fa-terminal"></i> CI / CD</span>
-                            <span class="tech-tile"><i class="fas fa-hard-drive"></i> Backup Systems</span>
                         </div>
 
-                        <div class="marquee-track">
+                        <div class="marquee-track" id="marqueeC">
                             <span class="tech-tile"><i class="fas fa-cloud"></i> MultiCloud</span>
                             <span class="tech-tile"><i class="fas fa-bolt"></i> Automations</span>
                             <span class="tech-tile"><i class="fas fa-user-shield"></i> Proxy Filtering</span>
@@ -1657,26 +1616,21 @@
                             <span class="tech-tile"><i class="fas fa-eye"></i> Rekognition</span>
                             <span class="tech-tile"><i class="fas fa-route"></i> Routing Protocols</span>
                             <span class="tech-tile"><i class="fas fa-wrench"></i> Troubleshooting</span>
-                            <!-- duplicate -->
                             <span class="tech-tile"><i class="fas fa-cloud"></i> MultiCloud</span>
                             <span class="tech-tile"><i class="fas fa-bolt"></i> Automations</span>
                             <span class="tech-tile"><i class="fas fa-user-shield"></i> Proxy Filtering</span>
                             <span class="tech-tile"><i class="fas fa-key"></i> 2FA Security</span>
-                            <span class="tech-tile"><i class="fab fa-aws"></i> Transcribe</span>
-                            <span class="tech-tile"><i class="fas fa-eye"></i> Rekognition</span>
-                            <span class="tech-tile"><i class="fas fa-route"></i> Routing Protocols</span>
-                            <span class="tech-tile"><i class="fas fa-wrench"></i> Troubleshooting</span>
                         </div>
 
-                        <div class="tech-burst-center">
-                            <svg class="tech-burst-svg" viewBox="0 0 200 200" aria-hidden="true">
+                        <div class="tech-burst-center" id="techBurstCenter">
+                            <svg class="tech-burst-svg" id="techBurstSvg" viewBox="0 0 200 200" aria-hidden="true">
                                 <path fill="currentColor" d="M100 4L116 20L138 11L146 33L169 33L166 56L187 68L175 88L190 107L171 121L177 144L154 149L150 172L127 167L114 187L95 174L75 186L64 166L41 170L38 147L16 141L23 119L5 104L21 86L10 65L32 55L30 32L53 32L63 11L84 20Z"/>
                             </svg>
                             <div class="tech-burst-label">Technologies<br>&amp; Skills</div>
                         </div>
                     </div>
 
-                    <div class="skills-pill-cloud reveal">
+                    <div class="skills-pill-cloud" id="skillsPills">
                         <span class="skill-chip">Networking</span>
                         <span class="skill-chip">MultiCloud</span>
                         <span class="skill-chip">Automations</span>
@@ -1688,15 +1642,15 @@
                 </div>
             </section>
 
-            <!-- 3B. EXPERIENCE -->
-            <section id="experience" class="wrap" style="padding-top: 20px;">
-                <div class="section-heading-row reveal">
+            <!-- EXPERIENCE SECTION -->
+            <section id="experience" class="experience-section wrap">
+                <div class="section-heading-row anim-up">
                     <p class="section-italic-label">Experience</p>
                     <h2 class="section-display-sub">Where I&rsquo;ve Built &amp; Secured Systems</h2>
                 </div>
 
                 <div class="exp-list">
-                    <article class="exp-card reveal">
+                    <article class="exp-card anim-card">
                         <div class="exp-meta">
                             <span class="exp-org">Shared Services Program</span>
                             <span class="exp-date">Jan 2025 &ndash; Present</span>
@@ -1711,7 +1665,7 @@
                         </ul>
                     </article>
 
-                    <article class="exp-card reveal">
+                    <article class="exp-card anim-card">
                         <div class="exp-meta">
                             <span class="exp-org">Creative Cloud</span>
                             <span class="exp-date">Jan 2024 &ndash; Jan 2025</span>
@@ -1724,7 +1678,7 @@
                         </ul>
                     </article>
 
-                    <article class="exp-card reveal">
+                    <article class="exp-card anim-card">
                         <div class="exp-meta">
                             <span class="exp-org">Ministry of Communications &amp; IT</span>
                             <span class="exp-date">Jan 2024 &ndash; Aug 2024</span>
@@ -1737,7 +1691,7 @@
                         </ul>
                     </article>
 
-                    <article class="exp-card reveal">
+                    <article class="exp-card anim-card">
                         <div class="exp-meta">
                             <span class="exp-org">Tuwaiq Academy &amp; Alibaba Cloud</span>
                             <span class="exp-date">Oct 2023 &ndash; Nov 2023</span>
@@ -1753,14 +1707,16 @@
                 </div>
             </section>
 
-            <!-- 3C. PROJECTS & GITHUB ACTIVITY -->
-            <section id="projects" class="projects-showcase">
-                <div class="wrap">
-                    <h2 class="projects-watermark reveal" aria-label="Projects">Projects</h2>
+            <!-- SCENE 3: PINNED HORIZONTAL PROJECTS SHOWCASE -->
+            <section id="projects" class="projects-stage">
+                <div class="projects-watermark-wrap">
+                    <h2 class="projects-watermark" id="projectsWatermark" aria-label="Projects">Projects</h2>
+                </div>
 
-                    <div class="projects-grid">
+                <div class="projects-track-viewport">
+                    <div class="projects-track" id="projectsTrack">
                         <!-- Project 1: RamlBox -->
-                        <article class="project-capsule reveal">
+                        <article class="project-capsule">
                             <div class="project-top mint">
                                 <div class="project-emblem">
                                     <img src="rb.png" alt="RamlBox logo">
@@ -1786,7 +1742,7 @@
                         </article>
 
                         <!-- Project 2: RamlCorp -->
-                        <article class="project-capsule reveal">
+                        <article class="project-capsule">
                             <div class="project-top lav">
                                 <div class="project-emblem">
                                     <i class="fas fa-building-shield project-emblem-icon" aria-hidden="true"></i>
@@ -1812,7 +1768,7 @@
                         </article>
 
                         <!-- Project 3: RamlTech -->
-                        <article class="project-capsule reveal">
+                        <article class="project-capsule">
                             <div class="project-top pistachio">
                                 <div class="project-emblem">
                                     <i class="fas fa-server project-emblem-icon" aria-hidden="true"></i>
@@ -1838,7 +1794,7 @@
                         </article>
 
                         <!-- Project 4: RamlMarketing -->
-                        <article class="project-capsule reveal">
+                        <article class="project-capsule">
                             <div class="project-top blush">
                                 <div class="project-emblem">
                                     <i class="fas fa-bullhorn project-emblem-icon" aria-hidden="true"></i>
@@ -1864,7 +1820,7 @@
                         </article>
 
                         <!-- Project 5: Automate news in X app account -->
-                        <article class="project-capsule reveal">
+                        <article class="project-capsule">
                             <div class="project-top sky">
                                 <div class="project-emblem">
                                     <i class="fas fa-robot project-emblem-icon" aria-hidden="true"></i>
@@ -1890,55 +1846,57 @@
                         </article>
 
                         <!-- More+ GitHub Capsule -->
-                        <a href="https://github.com/Alshmlani-Muhannad" target="_blank" rel="noopener noreferrer" class="more-capsule reveal">
+                        <a href="https://github.com/Alshmlani-Muhannad" target="_blank" rel="noopener noreferrer" class="more-capsule">
                             <span class="more-title">more<sup>+</sup></span>
                             <span class="more-sub">Explore repositories &amp; scripts on GitHub &rarr;</span>
                         </a>
                     </div>
+                </div>
+            </section>
 
-                    <!-- Live GitHub Contributions Heatmap -->
-                    <div class="heatmap-card reveal">
-                        <div class="heatmap-head">
-                            <h3>GitHub Contributions</h3>
-                            <div id="heatmapStatus" class="heatmap-status" role="status" aria-live="polite">
-                                <span class="dot"></span>
-                                <span id="heatmapStatusText">Loading live contributions&hellip;</span>
-                            </div>
+            <!-- GITHUB HEATMAP -->
+            <section class="github-section wrap">
+                <div class="heatmap-card anim-up">
+                    <div class="heatmap-head">
+                        <h3>GitHub Contributions</h3>
+                        <div id="heatmapStatus" class="heatmap-status" role="status" aria-live="polite">
+                            <span class="dot"></span>
+                            <span id="heatmapStatusText">Loading live contributions&hellip;</span>
                         </div>
+                    </div>
 
-                        <div class="heatmap-container">
-                            <svg id="contributionHeatmap" class="heatmap-svg" height="175" viewBox="0 0 760 175" role="img" aria-labelledby="heatmapTitle heatmapDesc" tabindex="0">
-                                <title id="heatmapTitle">GitHub Contributions Heatmap</title>
-                                <desc id="heatmapDesc">Live GitHub contribution activity for Alshmlani-Muhannad</desc>
-                            </svg>
-                        </div>
+                    <div class="heatmap-container">
+                        <svg id="contributionHeatmap" class="heatmap-svg" height="175" viewBox="0 0 760 175" role="img" aria-labelledby="heatmapTitle heatmapDesc" tabindex="0">
+                            <title id="heatmapTitle">GitHub Contributions Heatmap</title>
+                            <desc id="heatmapDesc">Live GitHub contribution activity for Alshmlani-Muhannad</desc>
+                        </svg>
+                    </div>
 
-                        <div id="heatmapTooltip" class="heatmap-tooltip" role="tooltip"></div>
+                    <div id="heatmapTooltip" class="heatmap-tooltip" role="tooltip"></div>
 
-                        <div class="heatmap-legend">
-                            <span>Less</span>
-                            <div class="legend-swatch" style="background:#2d2d33;"></div>
-                            <div class="legend-swatch" style="background:#564e8f;"></div>
-                            <div class="legend-swatch" style="background:#746bc7;"></div>
-                            <div class="legend-swatch" style="background:#8e83eb;"></div>
-                            <div class="legend-swatch" style="background:#a599ff;"></div>
-                            <span>More</span>
-                        </div>
+                    <div class="heatmap-legend">
+                        <span>Less</span>
+                        <div class="legend-swatch" style="background:#2d2d33;"></div>
+                        <div class="legend-swatch" style="background:#564e8f;"></div>
+                        <div class="legend-swatch" style="background:#746bc7;"></div>
+                        <div class="legend-swatch" style="background:#8e83eb;"></div>
+                        <div class="legend-swatch" style="background:#a599ff;"></div>
+                        <span>More</span>
                     </div>
                 </div>
             </section>
 
-            <!-- 3E. EDUCATION & CERTIFICATES -->
+            <!-- EDUCATION & CREDENTIALS -->
             <section id="certificates" class="wrap edu-block">
-                <div class="reveal">
+                <div class="anim-up">
                     <p class="section-italic-label">Education</p>
                     <div class="edu-grid">
-                        <div class="edu-card">
+                        <div class="edu-card anim-card">
                             <span class="exp-date">09/2021 &ndash; 03/2023 &middot; Jeddah</span>
                             <h3 class="edu-degree">Bachelor in Supporting Computer Network Systems</h3>
                             <p class="edu-school">College of Communications and Electronics (CTE)</p>
                         </div>
-                        <div class="edu-card">
+                        <div class="edu-card anim-card">
                             <span class="exp-date">01/2018 &ndash; 01/2021 &middot; Baha</span>
                             <h3 class="edu-degree">Diploma in Networking Support</h3>
                             <p class="edu-school">Technical and Vocational Training Corporation (TVTC)</p>
@@ -1946,12 +1904,14 @@
                     </div>
                 </div>
 
-                <div class="reveal" style="margin-top: 76px;">
-                    <p class="section-italic-label">Credentials</p>
-                    <h2 class="section-display-sub">Certificates &amp; Achievements</h2>
+                <div style="margin-top: 76px;">
+                    <div class="anim-up">
+                        <p class="section-italic-label">Credentials</p>
+                        <h2 class="section-display-sub">Certificates &amp; Achievements</h2>
+                    </div>
 
                     <div class="certs-grid" style="text-align:left;">
-                        <article class="cert-card">
+                        <article class="cert-card anim-card">
                             <span class="cert-issuer">Cisco</span>
                             <h3 class="cert-title">Cisco Certified Network Associate (CCNA)</h3>
                             <div class="cert-footer">
@@ -1960,7 +1920,7 @@
                             </div>
                         </article>
 
-                        <article class="cert-card">
+                        <article class="cert-card anim-card">
                             <span class="cert-issuer">Amazon Web Services</span>
                             <h3 class="cert-title">AWS Certified Cloud Practitioner</h3>
                             <div class="cert-footer">
@@ -1969,7 +1929,7 @@
                             </div>
                         </article>
 
-                        <article class="cert-card">
+                        <article class="cert-card anim-card">
                             <span class="cert-issuer">Google Cloud</span>
                             <h3 class="cert-title">Google Cloud Certified Professional Cloud Architect</h3>
                             <div class="cert-footer">
@@ -1978,7 +1938,7 @@
                             </div>
                         </article>
 
-                        <article class="cert-card">
+                        <article class="cert-card anim-card">
                             <span class="cert-issuer">Google Cloud</span>
                             <h3 class="cert-title">Reliable Google Cloud Infrastructure: Design and Process</h3>
                             <div class="cert-footer">
@@ -1987,7 +1947,7 @@
                             </div>
                         </article>
 
-                        <article class="cert-card">
+                        <article class="cert-card anim-card">
                             <span class="cert-issuer">Alibaba Cloud</span>
                             <h3 class="cert-title">Alibaba Cloud Associate (ACA)</h3>
                             <div class="cert-footer">
@@ -1996,7 +1956,7 @@
                             </div>
                         </article>
 
-                        <article class="cert-card">
+                        <article class="cert-card anim-card">
                             <span class="cert-issuer">Alibaba Cloud</span>
                             <h3 class="cert-title">Alibaba Cloud Professional (ACP)</h3>
                             <div class="cert-footer">
@@ -2009,11 +1969,11 @@
             </section>
         </div>
 
-        <!-- 4. FULL-BLEED LAVENDER CTA -->
+        <!-- SCENE 4: FULL-BLEED LAVENDER CTA -->
         <section id="contact" class="lavender-cta">
-            <div class="wrap reveal">
-                <p class="cta-line-1">Your Next Cloud Partner Is</p>
-                <h2 class="cta-line-2">RIGHT HERE</h2>
+            <div class="wrap" id="ctaInner">
+                <p class="cta-line-1" id="ctaLine1">Your Next Cloud Partner Is</p>
+                <h2 class="cta-line-2" id="ctaLine2">RIGHT HERE</h2>
                 <p class="cta-sub">
                     I&rsquo;m always open to discussing cloud architecture, security automation, AI workflows, or new engineering opportunities.
                 </p>
@@ -2029,16 +1989,16 @@
         </section>
     </main>
 
-    <!-- 5. SIGNATURE EDITORIAL FOOTER (WHITE) -->
-    <footer class="site-footer">
+    <!-- SCENE 5: SIGNATURE EDITORIAL FOOTER (WHITE) -->
+    <footer class="site-footer" id="siteFooter">
         <div class="wrap">
-            <div class="footer-signature reveal">
+            <div class="footer-signature">
                 <div class="footer-lockup">
-                    <span class="footer-word">muhannad</span>
-                    <div class="footer-portrait-pill">
+                    <span class="footer-word" id="footerLeft">muhannad</span>
+                    <div class="footer-portrait-pill" id="footerPortrait">
                         <img src="Portfolio.jpg" alt="Muhannad Alshmlani">
                     </div>
-                    <span class="footer-word lav">alshmlani</span>
+                    <span class="footer-word lav" id="footerRight">alshmlani</span>
                 </div>
 
                 <div class="footer-badges" aria-label="Quick links">
@@ -2073,6 +2033,10 @@
         </div>
     </footer>
 
+    <!-- GSAP + ScrollTrigger (CDN, zero build step for GitHub Pages) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
     <script>
         (function () {
             document.getElementById('currentYear').textContent = new Date().getFullYear();
@@ -2103,13 +2067,6 @@
                     navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
                 });
 
-                navDrawer.querySelectorAll('a').forEach(function (link) {
-                    link.addEventListener('click', function () {
-                        navDrawer.classList.remove('open');
-                        navBtn.setAttribute('aria-expanded', 'false');
-                    });
-                });
-
                 document.addEventListener('click', function (e) {
                     if (!navDrawer.contains(e.target) && !navBtn.contains(e.target)) {
                         navDrawer.classList.remove('open');
@@ -2126,20 +2083,288 @@
                 });
             }
 
-            // ---- Scroll Reveal Observer ----
-            var reveals = document.querySelectorAll('.reveal');
-            if ('IntersectionObserver' in window) {
-                var io = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (entry) {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('is-visible');
-                            io.unobserve(entry.target);
+            // ---- GSAP ScrollTrigger Choreography ----
+            var introTrigger = null;
+
+            function initScrollChoreography() {
+                if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+                var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (reduceMotion) return;
+
+                gsap.registerPlugin(ScrollTrigger);
+                ScrollTrigger.config({ ignoreMobileResize: true });
+
+                // 1. MatchMedia: Desktop Pinned Scenes vs Mobile Fluid Scenes
+                var mm = gsap.matchMedia();
+
+                mm.add('(min-width: 861px)', function () {
+                    // SCENE 1: Pinned Hero -> Statement Morph (portrait glides right -> left)
+                    var heroCopy = document.getElementById('heroCopy');
+                    var portraitStage = document.getElementById('portraitStage');
+                    var aboutLayer = document.getElementById('about');
+                    var introLayers = document.getElementById('introLayers');
+                    var wavyPath = document.getElementById('wavyPath');
+                    var coralPill = document.getElementById('coralPill');
+
+                    gsap.set(aboutLayer, { opacity: 0, xPercent: 28 });
+                    gsap.set(coralPill, { scale: 0.4, opacity: 0, rotation: -12 });
+
+                    var tlIntro = gsap.timeline({
+                        scrollTrigger: {
+                            trigger: '#intro-stage',
+                            start: 'top top',
+                            end: '+=1900',
+                            pin: true,
+                            scrub: 0.9,
+                            anticipatePin: 1,
+                            invalidateOnRefresh: true
                         }
                     });
-                }, { threshold: 0.08 });
-                reveals.forEach(function (el) { io.observe(el); });
+                    introTrigger = tlIntro.scrollTrigger;
+
+                    // Phase A: Hero copy exits left, Portrait glides to left column, Statement enters on right
+                    tlIntro
+                        .to(heroCopy, { xPercent: -75, opacity: 0, duration: 1, ease: 'power2.inOut' }, 0)
+                        .to(portraitStage, {
+                            x: function () {
+                                var lr = introLayers.getBoundingClientRect();
+                                var pr = portraitStage.getBoundingClientRect();
+                                var currentOffset = gsap.getProperty(portraitStage, 'x') || 0;
+                                var naturalLeft = pr.left - currentOffset;
+                                return lr.left - naturalLeft;
+                            },
+                            duration: 1.1,
+                            ease: 'power2.inOut'
+                        }, 0)
+                        .to('#sparkleA', { rotation: 95, y: -35, duration: 1.4, ease: 'none' }, 0)
+                        .to('#sparkleB', { rotation: -75, y: 30, duration: 1.4, ease: 'none' }, 0)
+                        .to(aboutLayer, { opacity: 1, xPercent: 0, duration: 1, ease: 'power2.out' }, 0.35)
+                        // Phase B: Draw coral wavy underline + pop coral pill while pinned
+                        .to(wavyPath, { strokeDashoffset: 0, duration: 0.65, ease: 'power1.inOut' }, 1.15)
+                        .to(coralPill, { scale: 1, opacity: 1, rotation: 7, duration: 0.55, ease: 'back.out(1.7)' }, 1.35)
+                        // Subtle hold before releasing into charcoal
+                        .to({}, { duration: 0.35 });
+
+                    // SCENE 2: Pinned Technologies & Skills Stage
+                    var tlSkills = gsap.timeline({
+                        scrollTrigger: {
+                            trigger: '#skills',
+                            start: 'top top',
+                            end: '+=1100',
+                            pin: true,
+                            scrub: 1,
+                            anticipatePin: 1,
+                            invalidateOnRefresh: true
+                        }
+                    });
+
+                    tlSkills
+                        .fromTo('#techRadialStage', { scale: 0.86, opacity: 0.65 }, { scale: 1, opacity: 1, duration: 0.55, ease: 'power2.out' }, 0)
+                        .fromTo('#techBurstCenter', { scale: 0.72, rotation: -18 }, { scale: 1.06, rotation: 8, duration: 1.2, ease: 'power1.inOut' }, 0)
+                        .to('#techBurstSvg', { rotation: 135, duration: 1.6, ease: 'none' }, 0)
+                        .fromTo('#marqueeA', { x: 40 }, { x: -340, duration: 1.6, ease: 'none' }, 0)
+                        .fromTo('#marqueeB', { x: -320 }, { x: 60, duration: 1.6, ease: 'none' }, 0)
+                        .fromTo('#marqueeC', { x: 20 }, { x: -280, duration: 1.6, ease: 'none' }, 0)
+                        .fromTo('#skillsPills .skill-chip', { y: 20, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.04, duration: 0.4 }, 0.15);
+
+                    // SCENE 3: Pinned Horizontal Projects Carousel + Giant Watermark Glide
+                    var projectsTrack = document.getElementById('projectsTrack');
+                    var projectsWatermark = document.getElementById('projectsWatermark');
+
+                    var tlProj = gsap.timeline({
+                        scrollTrigger: {
+                            trigger: '#projects',
+                            start: 'top top',
+                            end: function () {
+                                return '+=' + Math.max(1400, projectsTrack.scrollWidth - window.innerWidth + 500);
+                            },
+                            pin: true,
+                            scrub: 1,
+                            anticipatePin: 1,
+                            invalidateOnRefresh: true
+                        }
+                    });
+
+                    tlProj
+                        .fromTo(projectsTrack,
+                            { x: function () { return window.innerWidth * 0.14; } },
+                            {
+                                x: function () { return -(projectsTrack.scrollWidth - window.innerWidth + 110); },
+                                ease: 'none',
+                                duration: 1
+                            },
+                            0
+                        )
+                        .fromTo(projectsWatermark,
+                            { x: function () { return window.innerWidth * 0.42; } },
+                            {
+                                x: function () { return -(projectsWatermark.offsetWidth * 0.48); },
+                                ease: 'none',
+                                duration: 1
+                            },
+                            0
+                        );
+
+                    return function () {
+                        introTrigger = null;
+                    };
+                });
+
+                mm.add('(max-width: 860px)', function () {
+                    // Mobile: smooth vertical scrubbed reveals without cramped horizontal pinning
+                    gsap.fromTo('#portraitStage',
+                        { scale: 0.94, y: 18 },
+                        {
+                            scale: 1, y: -12, ease: 'none',
+                            scrollTrigger: { trigger: '#portraitStage', start: 'top 85%', end: 'bottom 20%', scrub: true }
+                        }
+                    );
+                    gsap.to('#wavyPath', {
+                        strokeDashoffset: 0,
+                        duration: 0.8,
+                        scrollTrigger: { trigger: '#about', start: 'top 75%' }
+                    });
+                    gsap.fromTo('#coralPill',
+                        { scale: 0.5, opacity: 0 },
+                        { scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.7)', scrollTrigger: { trigger: '#about', start: 'top 75%' } }
+                    );
+
+                    // Scrubbed marquee + rotating starburst on mobile
+                    gsap.to('#techBurstSvg', {
+                        rotation: 120,
+                        ease: 'none',
+                        scrollTrigger: { trigger: '#skills', start: 'top bottom', end: 'bottom top', scrub: true }
+                    });
+                    gsap.fromTo('#marqueeA', { x: 0 }, { x: -240, ease: 'none', scrollTrigger: { trigger: '#skills', start: 'top bottom', end: 'bottom top', scrub: true } });
+                    gsap.fromTo('#marqueeB', { x: -240 }, { x: 0, ease: 'none', scrollTrigger: { trigger: '#skills', start: 'top bottom', end: 'bottom top', scrub: true } });
+                    gsap.fromTo('#marqueeC', { x: 0 }, { x: -200, ease: 'none', scrollTrigger: { trigger: '#skills', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+                    gsap.utils.toArray('.project-capsule, .more-capsule').forEach(function (card) {
+                        gsap.fromTo(card,
+                            { y: 44, scale: 0.94, opacity: 0 },
+                            {
+                                y: 0, scale: 1, opacity: 1, duration: 0.7, ease: 'power2.out',
+                                scrollTrigger: { trigger: card, start: 'top 88%', toggleActions: 'play none none reverse' }
+                            }
+                        );
+                    });
+                });
+
+                // Shared Scroll-Driven Reveals (Experience, Heatmap, Education, Certs, CTA, Footer)
+                gsap.utils.toArray('.anim-up').forEach(function (el) {
+                    gsap.fromTo(el,
+                        { y: 40, opacity: 0 },
+                        {
+                            y: 0, opacity: 1, duration: 0.75, ease: 'power3.out',
+                            scrollTrigger: { trigger: el, start: 'top 86%', toggleActions: 'play none none reverse' }
+                        }
+                    );
+                });
+
+                gsap.utils.toArray('.anim-card').forEach(function (card, idx) {
+                    gsap.fromTo(card,
+                        { y: 48, opacity: 0, scale: 0.96 },
+                        {
+                            y: 0, opacity: 1, scale: 1, duration: 0.7, delay: (idx % 3) * 0.06, ease: 'power3.out',
+                            scrollTrigger: { trigger: card, start: 'top 88%', toggleActions: 'play none none reverse' }
+                        }
+                    );
+                });
+
+                // Lavender CTA Scrubbed Zoom Reveal
+                gsap.fromTo('#ctaLine2',
+                    { scale: 0.82, opacity: 0.25 },
+                    {
+                        scale: 1, opacity: 1, ease: 'power2.out',
+                        scrollTrigger: { trigger: '#contact', start: 'top 80%', end: 'top 25%', scrub: 0.8 }
+                    }
+                );
+
+                // Footer Split Signature & Slide-Over Lift
+                gsap.fromTo('#footerLeft',
+                    { x: 28, opacity: 0.3 },
+                    { x: 0, opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: '#siteFooter', start: 'top 85%', end: 'top 40%', scrub: 0.8 } }
+                );
+                gsap.fromTo('#footerRight',
+                    { x: -28, opacity: 0.3 },
+                    { x: 0, opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: '#siteFooter', start: 'top 85%', end: 'top 40%', scrub: 0.8 } }
+                );
+                gsap.fromTo('#footerPortrait',
+                    { scale: 0.86, y: 24 },
+                    { scale: 1, y: 0, ease: 'power2.out', scrollTrigger: { trigger: '#siteFooter', start: 'top 85%', end: 'top 40%', scrub: 0.8 } }
+                );
+
+                // 2. Smooth Page Background Color Transitions (White -> Charcoal -> Lavender)
+                // Created after pinned scenes with lowest refreshPriority so pin-spacers are included
+                var interpToDark = gsap.utils.interpolate('#ffffff', '#3a3a3a');
+                var interpToLav = gsap.utils.interpolate('#3a3a3a', '#a599ff');
+
+                ScrollTrigger.create({
+                    trigger: '#darkScenes',
+                    start: 'top 78%',
+                    end: 'top 25%',
+                    refreshPriority: -10,
+                    onUpdate: function (self) {
+                        document.body.style.backgroundColor = interpToDark(self.progress);
+                    },
+                    onLeaveBack: function () {
+                        document.body.style.backgroundColor = '#ffffff';
+                    }
+                });
+
+                ScrollTrigger.create({
+                    trigger: '#contact',
+                    start: 'top 80%',
+                    end: 'top 28%',
+                    refreshPriority: -11,
+                    onUpdate: function (self) {
+                        document.body.style.backgroundColor = interpToLav(self.progress);
+                    },
+                    onLeaveBack: function () {
+                        document.body.style.backgroundColor = '#3a3a3a';
+                    }
+                });
+
+                ScrollTrigger.sort();
+                ScrollTrigger.refresh();
+            }
+
+            // Smooth Jump Links (handles pinned About scene accurately)
+            document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    var jump = link.getAttribute('data-jump');
+                    var href = link.getAttribute('href');
+                    if (navDrawer) {
+                        navDrawer.classList.remove('open');
+                        if (navBtn) navBtn.setAttribute('aria-expanded', 'false');
+                    }
+
+                    if (jump === 'about' && introTrigger && window.innerWidth >= 861) {
+                        e.preventDefault();
+                        var targetY = introTrigger.start + (introTrigger.end - introTrigger.start) * 0.72;
+                        window.scrollTo({ top: targetY, behavior: 'smooth' });
+                        return;
+                    }
+                    if (jump === 'hero') {
+                        e.preventDefault();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        return;
+                    }
+                    var target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+
+            if (document.readyState === 'complete') {
+                initScrollChoreography();
             } else {
-                reveals.forEach(function (el) { el.classList.add('is-visible'); });
+                window.addEventListener('load', function () {
+                    initScrollChoreography();
+                    if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+                });
             }
 
             // ---- Live GitHub Contributions Heatmap ----
